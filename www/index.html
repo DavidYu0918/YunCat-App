@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content: file: blob:;">
+    <title>云猫图鉴</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- 启动欢迎页（进入软件时显示） -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-title">云猫图鉴</div>
+    </div>
+
+        <!-- 全屏登录/注册界面 -->
+    <div id="authPage" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 1000; display: flex; flex-direction: column; justify-content: center; padding: 30px;">
+        <h2 style="text-align: center; color: #4facfe; margin-bottom: 30px;">Hi! 云猫er</h2>
+        
+        <input type="text" id="authUsername" placeholder="请输入用户名" style="padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+        <input type="password" id="authPassword" placeholder="请输入密码" style="padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+
+        <!-- 注册身份选择 -->
+        <div style="display: flex; gap: 24px; margin-bottom: 15px; font-size: 15px; color: #333;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="radio" name="regRole" value="0" checked style="margin-right: 6px;"> 普通用户
+            </label>
+            <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="radio" name="regRole" value="1" style="margin-right: 6px;"> 管理员
+            </label>
+        </div>
+
+        <!-- 管理员邀请码（仅选择管理员时显示） -->
+        <input type="password" id="authAdminCode" placeholder="请输入管理员邀请码" style="display: none; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+
+        <button id="btnLogin" style="padding: 12px; background: #4facfe; color: white; border: none; border-radius: 8px; font-size: 16px; margin-bottom: 15px; margin-top: 10px;">登 录</button>
+        <button id="btnRegister" style="padding: 12px; background: #f0f0f0; color: #333; border: none; border-radius: 8px; font-size: 16px;">注 册 新 账 号</button>
+        
+        <div style="margin-top: 20px; text-align: center; color: #888; font-size: 12px;">
+            * 提示：注册管理员账号需要输入邀请码
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="content-area" id="mainContent" style="display: none;">
+        
+        <!-- 模块一：首页（动态广场） -->
+        <div id="page-home" class="page active">
+            <h2>猫咪广场</h2>
+            <!-- 动态列表容器 -->
+            <div id="postList" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+                <!-- JS 动态生成卡片 -->
+            </div>
+        </div>
+
+        <!-- 模块二：发布 -->
+        <div id="page-publish" class="page">
+            <h2>发布日常</h2>
+
+            <!-- 文案输入区 -->
+            <textarea id="postContent" placeholder="分享一下今天遇到的猫咪吧..." style="width: 100%; height: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; resize: none; margin-top: 10px;"></textarea>
+            <div style="text-align: right; font-size: 12px; color: #999; margin-bottom: 10px;">
+                <span id="charCount">0</span>/200
+            </div>
+
+            <!-- 配图区 -->
+            <button id="btnAddPostPhoto" style="width: 100%; padding: 12px; background: #f0f0f0; border: 1px dashed #ccc; border-radius: 8px; margin-bottom: 10px;">
+                📷 添加照片 (可选)
+            </button>
+            <img id="postImagePreview" style="display: none; width: 100%; max-height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+
+            <button id="btnPublishPost" style="width: 100%; padding: 14px; background: #4facfe; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold;">
+                立即发布
+            </button>
+        </div>
+
+        <!-- 模块三：图鉴 -->
+<div id="page-guide" class="page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>官方图鉴</h2>
+        <!-- 仅管理员可见的添加按钮，默认隐藏 -->
+        <button id="btnShowAddCat" style="display: none; padding: 8px 12px; background: #4facfe; color: white; border: none; border-radius: 5px;">➕ 添加猫咪</button>
+    </div>
+    
+    <!-- 猫咪卡片展示区 -->
+    <div id="catList" style="display: flex; flex-direction: column; gap: 15px;">
+        <!-- 卡片由 JS 动态生成 -->
+    </div>
+</div>
+
+<!-- 添加猫咪的弹窗 (默认隐藏) -->
+<div id="addCatModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 20px; border-radius: 8px; width: 90%; max-width: 350px; max-height: 80vh; overflow-y: auto;">
+        <h3 id="addCatTitle" style="margin-top:0; text-align: center;">录入新猫咪</h3>
+        
+        <label>猫咪照片:</label>
+        <button id="btnTakeCatPhoto" style="width: 100%; padding: 10px; margin-bottom: 10px; background: #eee; border: 1px dashed #999;">📷 点击拍照/选图</button>
+        <img id="catImagePreview" style="display: none; width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+
+        <label>名字:</label>
+        <input type="text" id="catName" style="width: 100%; margin-bottom: 10px; padding: 8px;">
+
+        <label>性格/喜好:</label>
+        <input type="text" id="catPersonality" placeholder="如: 贪吃、高冷" style="width: 100%; margin-bottom: 10px; padding: 8px;">
+
+        <label>出没地点:</label>
+        <input type="text" id="catLocation" placeholder="如: 梓苑食堂旁" style="width: 100%; margin-bottom: 20px; padding: 8px;">
+
+        <div style="display: flex; justify-content: space-between;">
+            <button id="btnCancelCat" style="padding: 8px 15px;">取消</button>
+            <button id="btnSaveCat" style="padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 4px;">保存图鉴</button>
+        </div>
+    </div>
+</div>
+
+<!-- 猫咪详情弹窗 -->
+<div id="catDetailModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1001; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 20px; border-radius: 12px; width: 85%; max-width: 350px; text-align: center;">
+        <img id="detailCatImg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+        <h2 id="detailCatName" style="margin: 0 0 10px 0;"></h2>
+        <p id="detailCatInfo" style="color: #666; font-size: 14px; text-align: left; line-height: 1.6;"></p>
+
+        <!-- 打卡按钮 -->
+        <button id="btnCheckIn" style="width: 100%; padding: 12px; background: #ff9f43; color: white; border: none; border-radius: 8px; font-size: 16px; margin-top: 15px; font-weight: bold;">
+            投喂打卡 (已打卡 0 次)
+        </button>
+
+        <!-- 管理员专属操作（编辑 / 删除图鉴），默认隐藏 -->
+        <div id="adminCatActions" style="display: none; margin-top: 10px;">
+            <button id="btnEditCat" style="width: 100%; padding: 10px; background: #e6f4ff; color: #1677ff; border: none; border-radius: 8px; font-size: 15px; margin-bottom: 8px;">✏️ 编辑图鉴</button>
+            <button id="btnDeleteCat" style="width: 100%; padding: 10px; background: #fff1f0; color: #ff4d4f; border: none; border-radius: 8px; font-size: 15px;">🗑️ 删除图鉴</button>
+        </div>
+
+        <button id="btnCloseCatDetail" style="width: 100%; padding: 10px; background: #eee; border: none; border-radius: 8px; margin-top: 10px;">关闭</button>
+    </div>
+</div>
+
+<!-- 编辑个人资料弹窗 -->
+<div id="editProfileModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1002; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 20px; border-radius: 12px; width: 90%; max-width: 350px; max-height: 85vh; overflow-y: auto;">
+        <h3 style="margin-top: 0; text-align: center;">编辑资料</h3>
+
+        <div style="text-align: center; margin-bottom: 15px;">
+            <div class="post-avatar" id="editAvatarPreview" style="width: 80px; height: 80px; font-size: 30px; margin: 0 auto 10px; overflow: hidden;">U</div>
+            <button id="btnChangeAvatar" style="padding: 8px 12px; background: #eee; border: 1px dashed #999; border-radius: 6px;">📷 更换头像</button>
+        </div>
+
+        <label>账号（不可修改）:</label>
+        <input type="text" id="editUsername" disabled style="width: 100%; margin-bottom: 12px; padding: 8px; background: #f5f5f5; color: #999; border: 1px solid #eee; border-radius: 6px;">
+
+        <label>昵称:</label>
+        <input type="text" id="editNickname" maxlength="20" placeholder="给自己起个昵称" style="width: 100%; margin-bottom: 12px; padding: 8px;">
+
+        <label>原密码（不修改密码可留空）:</label>
+        <input type="password" id="editOldPassword" placeholder="请输入原密码" style="width: 100%; margin-bottom: 12px; padding: 8px;">
+
+        <label>新密码（不修改密码可留空）:</label>
+        <input type="password" id="editNewPassword" placeholder="请输入新密码" style="width: 100%; margin-bottom: 12px; padding: 8px;">
+
+        <label>确认新密码:</label>
+        <input type="password" id="editNewPassword2" placeholder="再次输入新密码" style="width: 100%; margin-bottom: 18px; padding: 8px;">
+
+        <div style="display: flex; justify-content: space-between;">
+            <button id="btnCancelProfile" style="padding: 8px 15px; border-radius: 6px; border: 1px solid #ddd; background: #f5f5f5;">取消</button>
+            <button id="btnSaveProfile" style="padding: 8px 15px; background: #4facfe; color: white; border: none; border-radius: 6px;">保存</button>
+        </div>
+    </div>
+</div>
+
+        <!-- 模块四：我的 -->
+        <div id="page-profile" class="page">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <div class="post-avatar" style="width: 60px; height: 60px; font-size: 24px; overflow: hidden;" id="profileAvatar">U</div>
+                <div style="margin-left: 15px;">
+                    <h2 id="profileUsername" style="margin: 0 0 5px 0; font-size: 20px;">未登录</h2>
+                    <span id="profileRole" style="font-size: 12px; background: #e0f2fe; color: #0284c7; padding: 3px 8px; border-radius: 10px;">普通用户</span>
+                </div>
+            </div>
+
+            <button id="btnEditProfile" style="width: 100%; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px;">✏️ 编辑资料</button>
+
+            <!-- 主题模式切换 -->
+            <div id="themeBox" style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
+                <div style="font-size: 14px; color: #333; margin-bottom: 10px;">主题模式</div>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btnThemeLight" style="flex: 1; padding: 10px; border: 2px solid #4facfe; border-radius: 8px; background: #fff; color: #333; font-size: 14px;">☀️ 浅色</button>
+                    <button id="btnThemeDark" style="flex: 1; padding: 10px; border: 2px solid #ddd; border-radius: 8px; background: #222; color: #fff; font-size: 14px;">🌙 深色</button>
+                </div>
+            </div>
+
+            <h3 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">我的发布</h3>
+            <div id="myPostList" style="margin-bottom: 30px;">
+                <!-- JS 动态加载我的动态 -->
+            </div>
+
+            <button id="btnAbout" style="width: 100%; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px;">关于云猫图鉴</button>
+            <button id="btnLogout" style="width: 100%; padding: 12px; background: #ff4d4f; color: white; border: none; border-radius: 8px;">退出登录</button>
+            <button id="btnDeleteAccount" style="width: 100%; padding: 12px; background: white; color: #ff4d4f; border: 1px solid #ffccc7; border-radius: 8px; margin-top: 10px;">注销账号</button>
+        </div>
+
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="bottom-nav" id="bottomNav" style="display: none;">
+        <div class="nav-item active" data-target="page-home">
+            <span class="icon">🏠</span>
+            <span>首页</span>
+        </div>
+        <div class="nav-item" data-target="page-publish">
+            <span class="icon">➕</span>
+            <span>发布</span>
+        </div>
+        <div class="nav-item" data-target="page-guide">
+            <span class="icon">📖</span>
+            <span>图鉴</span>
+        </div>
+        <div class="nav-item" data-target="page-profile">
+            <span class="icon">👤</span>
+            <span>我的</span>
+        </div>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

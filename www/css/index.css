@@ -1,0 +1,205 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f7f8fa;
+    color: #333;
+}
+
+/* 内容区：底部留出导航栏的高度，防止内容被遮挡 */
+.content-area {
+    padding-bottom: 60px; 
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* 页面切换逻辑：默认隐藏，激活时显示 */
+.page {
+    display: none;
+    padding: 20px;
+}
+.page.active {
+    display: block;
+}
+
+/* 底部导航栏样式 */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    display: flex;
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    /* 适配 iPhone 底部小黑条 */
+    padding-bottom: env(safe-area-inset-bottom); 
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-item .icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+/* 选中的导航项变蓝 */
+.nav-item.active {
+    color: #4facfe;
+}
+
+/* ================= 动态卡片样式 ================= */
+.post-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.post-avatar {
+    width: 36px; height: 36px;
+    background: #4facfe; color: white;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-weight: bold; margin-right: 10px;
+}
+.post-user { font-weight: bold; font-size: 15px; color: #333; }
+.post-time { font-size: 12px; color: #999; margin-left: auto; }
+.post-text { font-size: 15px; color: #444; line-height: 1.5; margin-bottom: 10px; white-space: pre-wrap; }
+.post-image { width: 100%; border-radius: 8px; max-height: 300px; object-fit: cover; }
+
+/* ================= 评论区样式 ================= */
+.comment-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+}
+.comment-item {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    padding: 5px 0;
+    word-break: break-all;
+}
+.comment-item .cu { color: #4facfe; font-weight: bold; margin-right: 6px; }
+.comment-empty { font-size: 13px; color: #aaa; padding: 4px 0; }
+.comment-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.comment-send {
+    padding: 8px 14px;
+    background: #4facfe;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+/* ================= 启动欢迎页 ================= */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000 url('../img/splash.jpg') center center / cover no-repeat;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+.splash-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+.splash-title {
+    margin-bottom: 12vh;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+/* ================= 深色模式 ================= */
+body.dark-mode { background: #121212; color: #e0e0e0; }
+body.dark-mode .content-area { background: #121212; }
+body.dark-mode .page h2,
+body.dark-mode .page h3,
+body.dark-mode #profileUsername { color: #e0e0e0; }
+body.dark-mode .page h3 { border-bottom-color: #333 !important; }
+
+body.dark-mode .bottom-nav { background: #1e1e1e; border-top-color: #333; box-shadow: none; }
+body.dark-mode .nav-item { color: #999; }
+body.dark-mode .nav-item.active { color: #4facfe; }
+
+/* 动态与评论 */
+body.dark-mode .post-card { background: #1e1e1e !important; box-shadow: none; }
+body.dark-mode .post-user { color: #e0e0e0; }
+body.dark-mode .post-text { color: #ddd; }
+body.dark-mode .post-time { color: #888; }
+body.dark-mode .comment-section { border-top-color: #333; }
+body.dark-mode .comment-item { color: #ddd; }
+body.dark-mode .comment-empty { color: #777; }
+body.dark-mode .comment-input { background: #2a2a2a; color: #eee; border-color: #444; }
+
+/* 发布页输入框 */
+body.dark-mode #postContent { background: #1e1e1e !important; color: #e0e0e0 !important; border-color: #333 !important; }
+
+/* 图鉴卡片 */
+body.dark-mode #catList > div { background: #1e1e1e !important; box-shadow: none !important; }
+body.dark-mode #catList h3 { color: #e0e0e0; }
+
+/* 个人中心 */
+body.dark-mode #btnEditProfile,
+body.dark-mode #btnAbout { background: #1e1e1e !important; color: #ddd !important; border-color: #333 !important; }
+body.dark-mode #btnDeleteAccount { background: #1e1e1e !important; border-color: #5a1f1f !important; }
+body.dark-mode #themeBox { background: #1e1e1e !important; border-color: #333 !important; }
+body.dark-mode #themeBox > div:first-child { color: #ddd; }
+body.dark-mode #btnThemeLight { background: #2a2a2a !important; color: #ddd !important; }
+body.dark-mode #myPostList > div { background: #2a2a2a !important; }
+body.dark-mode #myPostList > div > div { color: #ddd !important; }
+
+/* 弹窗 */
+body.dark-mode #addCatModal > div,
+body.dark-mode #catDetailModal > div,
+body.dark-mode #editProfileModal > div { background: #1e1e1e !important; color: #ddd; }
+body.dark-mode #addCatModal input,
+body.dark-mode #editProfileModal input { background: #2a2a2a !important; color: #eee !important; border-color: #444 !important; }
+body.dark-mode #detailCatInfo { color: #bbb !important; }
+body.dark-mode #btnCloseCatDetail,
+body.dark-mode #btnCancelCat,
+body.dark-mode #btnCancelProfile { background: #333 !important; color: #ddd !important; }
+body.dark-mode #btnChangeAvatar { background: #2a2a2a !important; color: #ddd !important; border-color: #555 !important; }
+
+/* 登录页 */
+body.dark-mode #authPage { background: #121212 !important; }
+body.dark-mode #authPage input { background: #2a2a2a; color: #eee; border-color: #444; }
+body.dark-mode #authPage label { color: #ddd; }
+body.dark-mode #authPage #btnRegister { background: #2a2a2a; color: #ddd; }
