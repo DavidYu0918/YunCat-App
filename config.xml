@@ -8,6 +8,8 @@
         Apache Cordova Team
     </author>
     <content src="index.html" />
+    <!-- 使用 file:// 加载本地页面，避免 https://localhost 页面请求局域网 http 接口时被混合内容策略拦截 -->
+    <preference name="AndroidInsecureFileModeEnabled" value="true" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
 </widget>

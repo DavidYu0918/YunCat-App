@@ -182,6 +182,10 @@ body.dark-mode #btnAbout { background: #1e1e1e !important; color: #ddd !importan
 body.dark-mode #btnDeleteAccount { background: #1e1e1e !important; border-color: #5a1f1f !important; }
 body.dark-mode #themeBox { background: #1e1e1e !important; border-color: #333 !important; }
 body.dark-mode #themeBox > div:first-child { color: #ddd; }
+body.dark-mode #syncBox { background: #1e1e1e !important; border-color: #333 !important; }
+body.dark-mode #syncBox span { color: #ddd !important; }
+body.dark-mode #serverAddr { background: #2a2a2a !important; color: #eee !important; border-color: #444 !important; }
+body.dark-mode #btnSaveServer { background: #333 !important; color: #ddd !important; }
 body.dark-mode #btnThemeLight { background: #2a2a2a !important; color: #ddd !important; }
 body.dark-mode #myPostList > div { background: #2a2a2a !important; }
 body.dark-mode #myPostList > div > div { color: #ddd !important; }

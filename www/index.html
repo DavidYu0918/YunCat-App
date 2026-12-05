@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content: file: blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; connect-src *; img-src 'self' data: content: file: blob: http: https:;">
     <title>云猫图鉴</title>
     <link rel="stylesheet" href="css/index.css">
 </head>
@@ -189,6 +189,19 @@
                 </div>
             </div>
 
+            <!-- 数据同步状态 + 服务器设置 -->
+            <div id="syncBox" style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 14px; color: #333;">数据同步</span>
+                    <span id="syncStatus" style="font-size: 12px; color: #999;">--</span>
+                </div>
+                <input type="text" id="serverAddr" placeholder="http://电脑IP:3000" style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #eee; border-radius: 6px; font-size: 13px;">
+                <div style="display: flex; gap: 10px;">
+                    <button id="btnSaveServer" style="flex: 1; padding: 8px; background: #f0f0f0; border: none; border-radius: 6px; font-size: 13px;">保存地址</button>
+                    <button id="btnSyncNow" style="flex: 1; padding: 8px; background: #4facfe; color: white; border: none; border-radius: 6px; font-size: 13px;">立即同步</button>
+                </div>
+            </div>
+
             <h3 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">我的发布</h3>
             <div id="myPostList" style="margin-bottom: 30px;">
                 <!-- JS 动态加载我的动态 -->
@@ -222,6 +235,8 @@
     </div>
 
     <script src="cordova.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/index.js"></script>
 </body>
 </html>
