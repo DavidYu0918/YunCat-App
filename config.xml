@@ -12,4 +12,37 @@
     <preference name="AndroidInsecureFileModeEnabled" value="true" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+
+    <platform name="android">
+        <!-- 应用图标：src 为旧版兼容图标，background/foreground 为自适应图标（Android 8+） -->
+        <icon density="ldpi"
+              src="res/android/icon/ldpi/ic_launcher.png"
+              background="res/android/icon/ldpi/ic_launcher_background.png"
+              foreground="res/android/icon/ldpi/ic_launcher_foreground.png" />
+        <icon density="mdpi"
+              src="res/android/icon/mdpi/ic_launcher.png"
+              background="res/android/icon/mdpi/ic_launcher_background.png"
+              foreground="res/android/icon/mdpi/ic_launcher_foreground.png" />
+        <icon density="hdpi"
+              src="res/android/icon/hdpi/ic_launcher.png"
+              background="res/android/icon/hdpi/ic_launcher_background.png"
+              foreground="res/android/icon/hdpi/ic_launcher_foreground.png" />
+        <icon density="xhdpi"
+              src="res/android/icon/xhdpi/ic_launcher.png"
+              background="res/android/icon/xhdpi/ic_launcher_background.png"
+              foreground="res/android/icon/xhdpi/ic_launcher_foreground.png" />
+        <icon density="xxhdpi"
+              src="res/android/icon/xxhdpi/ic_launcher.png"
+              background="res/android/icon/xxhdpi/ic_launcher_background.png"
+              foreground="res/android/icon/xxhdpi/ic_launcher_foreground.png" />
+        <icon density="xxxhdpi"
+              src="res/android/icon/xxxhdpi/ic_launcher.png"
+              background="res/android/icon/xxxhdpi/ic_launcher_background.png"
+              foreground="res/android/icon/xxxhdpi/ic_launcher_foreground.png" />
+
+        <!-- 允许明文 HTTP：局域网自建服务器必须，重新生成平台时自动合并到 AndroidManifest -->
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application xmlns:android="http://schemas.android.com/apk/res/android" android:usesCleartextTraffic="true" />
+        </edit-config>
+    </platform>
 </widget>
